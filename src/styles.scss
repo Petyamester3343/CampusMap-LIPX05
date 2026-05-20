@@ -1,0 +1,33 @@
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+@import 'leaflet/dist/leaflet.css';
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: #1f2530;
+  font-family:
+    "Segoe UI Variable Display",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.snackbar-success .mat-mdc-snackbar-surface {
+  background: #285c42 !important;
+  color: #f8fff9 !important;
+}
+
+.snackbar-error .mat-mdc-snackbar-surface {
+  background: #8b2e2a !important;
+  color: #fff8f7 !important;
+}

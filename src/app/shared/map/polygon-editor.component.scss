@@ -1,0 +1,17 @@
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.editor-help {
+  margin: 0 0 0.75rem;
+  color: #5a554c;
+}
+
+.editor-map {
+  min-height: 56dvh;
+  border-radius: 20px;
+  overflow: hidden;
+}

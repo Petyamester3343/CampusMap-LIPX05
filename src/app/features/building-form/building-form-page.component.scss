@@ -1,0 +1,45 @@
+.form-page {
+  border-radius: 24px;
+  background: rgba(255, 250, 244, 0.92);
+}
+
+.form-header,
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.building-form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.description-field,
+.map-section {
+  grid-column: 1 / -1;
+}
+
+.form-error {
+  margin: 0.75rem 0 0;
+  color: #b3261e;
+}
+
+@media (max-width: 820px) {
+  .form-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .form-header,
+  .form-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

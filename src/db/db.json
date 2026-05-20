@@ -1,0 +1,152 @@
+{
+  "users": [
+    {
+      "id": "u-admin",
+      "username": "admin",
+      "password": "test01",
+      "displayName": "Admin"
+    },
+    {
+      "id": "u-editor",
+      "username": "editor",
+      "password": "test01",
+      "displayName": "Editor"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "b-elte",
+      "name": "Északi Tömb",
+      "code": "ELTE-NT",
+      "description": "Informatikai és természettudományos épület.",
+      "address": "1117 Budapest, Pázmány Péter sétány 1/A",
+      "floors": 5,
+      "ownerUserId": "u-admin",
+      "isPublic": true,
+      "polygon": [
+        [
+          47.47538568928637,
+          19.061520695686344
+        ],
+        [
+          47.474816237053005,
+          19.061713814735416
+        ],
+        [
+          47.47487023569016,
+          19.062100052833557
+        ],
+        [
+          47.474928269261554,
+          19.062094688415527
+        ],
+        [
+          47.47497542149113,
+          19.062416553497318
+        ],
+        [
+          47.474010605908035,
+          19.062716960906986
+        ],
+        [
+          47.47384389145938,
+          19.061424136161808
+        ],
+        [
+          47.4742283981899,
+          19.06112372875214
+        ],
+        [
+          47.474776094157754,
+          19.061070084571842
+        ],
+        [
+          47.47491029693478,
+          19.061263203620914
+        ],
+        [
+          47.47473256885918,
+          19.06131148338318
+        ],
+        [
+          47.474754331513,
+          19.061515331268314
+        ],
+        [
+          47.47527300542797,
+          19.0613865852356
+        ],
+        [
+          47.47528751371562,
+          19.061445593833927
+        ]
+      ],
+      "areaM2": 26468,
+      "createdAt": "2026-04-01T08:30:00.000Z",
+      "updatedAt": "2026-04-25T18:13:08.856Z"
+    },
+    {
+      "id": "b-bme",
+      "name": "BME Q épület",
+      "code": "BME-Q",
+      "description": "Oktatási és kutatási épület.",
+      "address": "1117 Budapest, Magyar tudósok körútja 2.",
+      "floors": 7,
+      "ownerUserId": "u-editor",
+      "isPublic": true,
+      "polygon": [
+        [
+          47.4737213163351,
+          19.059230089187626
+        ],
+        [
+          47.473645145510005,
+          19.06058728694916
+        ],
+        [
+          47.47312604762002,
+          19.0605765581131
+        ],
+        [
+          47.47306447128569,
+          19.059230089187626
+        ]
+      ],
+      "areaM2": 14573,
+      "createdAt": "2026-04-05T10:10:00.000Z",
+      "updatedAt": "2026-04-25T18:09:36.645Z"
+    },
+    {
+      "id": "W8BZqvNlYfM",
+      "areaM2": 4047,
+      "createdAt": "2026-04-25T15:23:19.691Z",
+      "updatedAt": "2026-04-25T15:23:19.691Z",
+      "ownerUserId": "u-editor",
+      "name": "PE MIK épület",
+      "code": "PE-MIK",
+      "description": "A Pannon Egyetem Műszaki Informatikai Kar épülete.",
+      "address": "8200 Veszprém, Egyetem utca 10.",
+      "floors": 10,
+      "isPublic": true,
+      "polygon": [
+        [
+          47.08957147256939,
+          17.907854318618778
+        ],
+        [
+          47.08967215834564,
+          17.908390760421756
+        ],
+        [
+          47.089306830826885,
+          17.90854632854462
+        ],
+        [
+          47.08919361229534,
+          17.907961606979374
+        ]
+      ]
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

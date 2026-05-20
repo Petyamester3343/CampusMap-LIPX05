@@ -1,0 +1,54 @@
+<section class="page-grid">
+  <mat-card class="map-card" appearance="outlined">
+    <header class="section-header">
+      <div>
+        <h2>Épületek térképes áttekintése</h2>
+      </div>
+
+      <mat-slide-toggle
+        [ngModel]="buildingsStore.showPublicBuildings()"
+        (ngModelChange)="buildingsStore.togglePublicVisibility($event)"
+      >
+        Saját + publikus
+      </mat-slide-toggle>
+    </header>
+
+    <app-campus-map
+      [buildings]="buildingsStore.visibleBuildings()"
+      [selectedBuildingId]="buildingsStore.selectedBuildingId()"
+      [hoveredBuildingId]="buildingsStore.hoveredBuildingId()"
+      (buildingSelected)="buildingsStore.selectBuilding($event)"
+      (buildingHovered)="buildingsStore.hoverBuilding($event)"
+    />
+  </mat-card>
+
+  <mat-card class="list-card" appearance="outlined">
+    <header class="section-header">
+      <div>
+        <h2>Lista és kijelölés</h2>
+      </div>
+      <mat-chip-set>
+        <mat-chip>{{ buildingsStore.visibleBuildings().length }} épület</mat-chip>
+      </mat-chip-set>
+    </header>
+
+    <mat-list>
+      @for (building of buildingsStore.visibleBuildings(); track building.id) {
+        <mat-list-item
+          class="building-item"
+          [appBuildingActive]="buildingsStore.selectedBuildingId() === building.id || buildingsStore.hoveredBuildingId() === building.id"
+          (mouseenter)="buildingsStore.hoverBuilding(building.id)"
+          (mouseleave)="buildingsStore.hoverBuilding(null)"
+          (click)="buildingsStore.selectBuilding(building.id)"
+          (dblclick)="openEditor(building.id)"
+        >
+          <div matListItemTitle>{{ building.name }}</div>
+          <div matListItemLine>{{ building.code }} • {{ building.areaM2 | area }}</div>
+          <div matListItemLine>{{ building.address }}</div>
+        </mat-list-item>
+      } @empty {
+        <p class="empty-state">Nincs megjeleníthető épület.</p>
+      }
+    </mat-list>
+  </mat-card>
+</section>

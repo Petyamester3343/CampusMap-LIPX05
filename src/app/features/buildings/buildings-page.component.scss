@@ -1,0 +1,64 @@
+.buildings-page {
+  border-radius: 24px;
+  background: rgba(255, 250, 244, 0.9);
+}
+
+.top-bar,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.filters {
+  margin: 1rem 0 1.5rem;
+}
+
+.filters mat-form-field {
+  width: min(460px, 100%);
+}
+
+.building-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.building-card {
+  padding: 1rem;
+  border: 1px solid rgba(76, 63, 51, 0.1);
+  border-radius: 20px;
+  background: #fffdfa;
+  cursor: pointer;
+}
+
+.building-card.is-active {
+  outline: 2px solid rgba(143, 79, 43, 0.45);
+}
+
+.building-card-header,
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.badge {
+  align-self: start;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(50, 103, 107, 0.16);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .top-bar,
+  .actions,
+  .building-card-header,
+  .card-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

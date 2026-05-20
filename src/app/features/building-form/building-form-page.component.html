@@ -1,0 +1,79 @@
+<mat-card class="form-page" appearance="outlined">
+  <header class="form-header">
+    <div>
+      <h1>{{ buildingId() ? 'Épület szerkesztése' : 'Új épület létrehozása' }}</h1>
+    </div>
+    <button mat-button type="button" (click)="cancel()">Vissza</button>
+  </header>
+
+  <form class="building-form" [formGroup]="form" (ngSubmit)="save()">
+    <section class="form-fields">
+      <mat-form-field appearance="outline">
+        <mat-label>Név</mat-label>
+        <input matInput formControlName="name" />
+        @if (form.controls.name.hasError('required') && form.controls.name.touched) {
+          <mat-error>A név kötelező.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Kód</mat-label>
+        <input matInput formControlName="code" />
+        @if (form.controls.code.hasError('required') && form.controls.code.touched) {
+          <mat-error>A kód kötelező.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Cím</mat-label>
+        <input matInput formControlName="address" />
+        @if (form.controls.address.hasError('required') && form.controls.address.touched) {
+          <mat-error>A cím kötelező.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Emeletek</mat-label>
+        <input matInput type="number" formControlName="floors" />
+        @if (form.controls.floors.hasError('required') && form.controls.floors.touched) {
+          <mat-error>Az emeletszám kötelező.</mat-error>
+        }
+        @if (form.controls.floors.hasError('min') && form.controls.floors.touched) {
+          <mat-error>Minimum 1 emelet szükséges.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field class="description-field" appearance="outline">
+        <mat-label>Leírás</mat-label>
+        <textarea matInput rows="4" formControlName="description"></textarea>
+        @if (form.controls.description.hasError('required') && form.controls.description.touched) {
+          <mat-error>A leírás kötelező.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-checkbox formControlName="isPublic">Publikus épület</mat-checkbox>
+    </section>
+
+    <section class="map-section">
+      <app-polygon-editor
+        [polygon]="form.controls.polygon.getRawValue()"
+        (polygonChange)="form.controls.polygon.setValue($event)"
+      />
+
+      @if (form.controls.polygon.hasError('polygonMinPoints') && form.controls.polygon.touched) {
+        <p class="form-error">Legalább 3 pontból álló polygon szükséges.</p>
+      }
+    </section>
+
+    <footer class="form-actions">
+      <button mat-stroked-button type="button" (click)="cancel()">Mégse</button>
+      <button mat-flat-button type="submit" [disabled]="buildingsStore.loading()">
+        @if (buildingsStore.loading()) {
+          <mat-spinner diameter="18"></mat-spinner>
+        } @else {
+          <span>Mentés</span>
+        }
+      </button>
+    </footer>
+  </form>
+</mat-card>

@@ -1,0 +1,14 @@
+<div class="editor-toolbar">
+  <button mat-stroked-button type="button" (click)="undo()" [disabled]="!canUndo()">Undo</button>
+  <button mat-stroked-button type="button" (click)="redo()" [disabled]="!canRedo()">Redo</button>
+  <button mat-stroked-button type="button" (click)="removeLastPoint()" [disabled]="!polygon.length">
+    Utolsó pont törlése
+  </button>
+  <button mat-button type="button" (click)="clear()" [disabled]="!polygon.length">Összes törlése</button>
+</div>
+
+<p class="editor-help">
+  Kattints a térképre új pont hozzáadásához. Kattints egy meglévő pontra annak törléséhez.
+</p>
+
+<div #mapContainer class="editor-map"></div>

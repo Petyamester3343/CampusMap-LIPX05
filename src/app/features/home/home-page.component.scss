@@ -1,0 +1,52 @@
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+  gap: 1.5rem;
+}
+
+.map-card,
+.list-card {
+  border-radius: 24px;
+  background: rgba(255, 250, 244, 0.88);
+}
+
+.map-card {
+  min-height: 72dvh;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  margin: 0.2rem 0 0;
+}
+
+.building-item {
+  cursor: pointer;
+  border-radius: 16px;
+  margin-bottom: 0.4rem;
+  transition:
+    transform 120ms ease,
+    background-color 120ms ease;
+}
+
+.building-item:hover,
+.building-item.is-active {
+  background: rgba(143, 79, 43, 0.12);
+  transform: translateX(4px);
+}
+
+.empty-state {
+  padding: 1rem;
+}
+
+@media (max-width: 980px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,26 @@
+<mat-toolbar class="shell-toolbar">
+  <div class="brand">
+    <span>CampusMap</span>
+  </div>
+
+  <nav class="shell-nav">
+    <a mat-button routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+      Kezdőfelület
+    </a>
+    <a mat-button routerLink="/buildings" routerLinkActive="active-link">Épületek</a>
+    <a mat-button routerLink="/buildings/new" routerLinkActive="active-link">Új épület</a>
+  </nav>
+
+  <div class="shell-user">
+    <span>{{ authStore.user()?.displayName }}</span>
+    <button mat-flat-button type="button" (click)="authStore.logout()">Kijelentkezés</button>
+  </div>
+</mat-toolbar>
+
+@if (buildingsStore.loading() || authStore.loading()) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+}
+
+<main class="shell-content">
+  <router-outlet />
+</main>

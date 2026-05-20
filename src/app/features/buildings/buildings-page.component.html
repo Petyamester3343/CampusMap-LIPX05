@@ -1,0 +1,75 @@
+<mat-card class="buildings-page" appearance="outlined">
+  <header class="top-bar">
+    <div>
+      <h1>Buildings</h1>
+    </div>
+
+    <div class="actions">
+      <mat-slide-toggle
+        [ngModel]="buildingsStore.showPublicBuildings()"
+        (ngModelChange)="buildingsStore.togglePublicVisibility($event)"
+      >
+        Saját + publikus
+      </mat-slide-toggle>
+      <button mat-flat-button type="button" (click)="navigateToCreate()">Új épület</button>
+    </div>
+  </header>
+
+  <div class="filters">
+    <mat-form-field appearance="outline">
+      <mat-label>Keresés név vagy kód alapján</mat-label>
+      <input
+        matInput
+        [ngModel]="buildingsStore.searchTerm()"
+        (ngModelChange)="buildingsStore.setSearchTerm($event)"
+      />
+    </mat-form-field>
+  </div>
+
+  <div class="building-grid">
+    @for (building of buildingsStore.visibleBuildings(); track building.id) {
+      <article
+        class="building-card"
+        [appBuildingActive]="buildingsStore.selectedBuildingId() === building.id"
+        (click)="buildingsStore.selectBuilding(building.id)"
+      >
+        <div class="building-card-header">
+          <div>
+            <h3>{{ building.name }}</h3>
+        <p>{{ building.code }} • {{ building.areaM2 | area }}</p>
+          </div>
+
+          @if (building.isPublic) {
+            <span class="badge">Publikus</span>
+          }
+        </div>
+
+        <p>{{ building.description }}</p>
+        <p>{{ building.address }}</p>
+        <p>Emeletek száma: {{ building.floors }}</p>
+
+        <div class="card-actions">
+          <button
+            mat-stroked-button
+            type="button"
+            [disabled]="building.ownerUserId !== currentUserId()"
+            (click)="navigateToEdit(building.id)"
+          >
+            Szerkesztés
+          </button>
+          <button
+            mat-button
+            color="warn"
+            type="button"
+            [disabled]="building.ownerUserId !== currentUserId()"
+            (click)="buildingsStore.deleteBuilding(building.id)"
+          >
+            Törlés
+          </button>
+        </div>
+      </article>
+    } @empty {
+      <p>Nincs a szűrésnek megfelelő épület.</p>
+    }
+  </div>
+</mat-card>
