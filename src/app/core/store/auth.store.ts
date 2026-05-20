@@ -57,14 +57,14 @@ const AuthSignalStore = signalStore(
               user: session.user,
               loading: false
             });
-            notification.success(`Sikeres bejelentkezes: ${session.user.displayName}`);
+            notification.success(`Sikeres bejelentkezés: ${session.user.displayName}`);
             void router.navigateByUrl('/');
           }),
           catchError((error) => {
             const message =
               error?.status === 0
-                ? 'A mock API nem erheto el. Inditsd el a json-server szolgaltatast.'
-                : error?.error?.message ?? 'A bejelentkezes sikertelen.';
+                ? 'A mock API nem érhető el. Indítsd el a json-server szolgáltatást.'
+                : error?.error?.message ?? 'A bejelentkezés sikertelen.';
             notification.error(message);
             return EMPTY;
           }),
@@ -75,7 +75,7 @@ const AuthSignalStore = signalStore(
     logout(showMessage = true) {
       patchState(store, { token: null, user: null, loading: false });
       if (showMessage) {
-        notification.success('Sikeres kijelentkezes.');
+        notification.success('Sikeres kijelentkezés.');
       }
       void router.navigateByUrl('/login');
     }
